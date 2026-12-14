@@ -44,7 +44,7 @@
 			<strong i18n:name="title" i18n:translate="">Search and Display Instructions:</strong>
 			The right hand search bar allows you first to zoom to a specific location of the map.
 			To define your search, enter a keyword (optional), then check-mark the boxes to choose what
-			you want to display. <tal:block condition="here/checkPermissionPublishObjects">To <strong i18n:name="display" i18n:translate="">display</strong>
+			you want to display. <tal:block condition="python:here.checkPermission('Naaya - Map export')">To <strong i18n:name="display" i18n:translate="">display</strong>
 			your search results, you can also
 			<a href="." id="view_as_list" i18n:name="view_list" i18n:translate="">
 			view selected locations as a list</a> (A-Z or by country),

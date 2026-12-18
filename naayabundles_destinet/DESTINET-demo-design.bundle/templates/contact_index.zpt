@@ -218,10 +218,16 @@
           </td>
         </tr>
 
-        <tr tal:condition="here/expiry_date | nothing">
+        <tal:block condition="here/expiry_date | nothing">
+        <tr tal:condition="here/checkPermissionEditObject">
             <th i18n:translate="">Expiry date</th>
             <td tal:content="python:here.utShowDateTime(here.expiry_date)" />
         </tr>
+        <tr tal:condition="python:not here.checkPermissionEditObject() and here.expiry_date.strftime('%Y-%m-%d') &gt;= here.utGetTodayDate().strftime('%Y-%m-%d')">
+            <th i18n:translate="">Certification</th>
+            <td i18n:translate="">Currently certified</td>
+        </tr>
+        </tal:block>
 
         <tr tal:condition="python:here.checkPermissionEditObject() and getattr(here, 'id_number', None)">
             <th i18n:translate="">ID Number</th>
